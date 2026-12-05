@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javin Trivedi — Independent Singer-Songwriter · @javintrivedi</title>
+  <meta
+    name="description"
+    content="Official portfolio & EPK of 22-year-old independent Indian singer-songwriter Javin Trivedi (@javintrivedi). Creator of Hosh, Ghadi, and upcoming single Gunehgaar. Performed in Chennai & Jaipur."
+  />
+
+  <!-- Google Fonts: Editorial Serif + Geometric Sans + Studio Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Ambient Background Frequency Canvas -->
+  <canvas id="bg-frequency-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Music Cursor -->
+  <div class="music-cursor" id="music-cursor" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Lightbox Modal for Live Stage Photos -->
+  <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Live photo view">
+    <button class="lightbox-close magnetic" id="lightbox-close" data-cursor="CLOSE" aria-label="Close photo">✕</button>
+    <img id="lightbox-img" src="" alt="Javin Trivedi performing live" />
+    <p class="mono-tag" id="lightbox-caption"></p>
+  </div>
+
+  <!-- Needle-Drop Preloader -->
+  <div class="preloader" id="preloader" role="dialog" aria-label="Enter Studio">
+    <div class="preloader-inner">
+      <div class="preloader-vinyl">
+        <div class="preloader-grooves"></div>
+        <div class="preloader-label">JT</div>
+      </div>
+      <div class="preloader-meta">
+        <span class="mono-tag">OFFICIAL ARTIST PORTFOLIO &amp; EPK · @JAVINTRIVEDI</span>
+        <h2 class="preloader-title">Javin Trivedi</h2>
+        <p class="preloader-sub">22 · Independent Indian Singer-Songwriter · <em>Hosh · Ghadi · Gunehgaar</em></p>
+      </div>
+      <div class="preloader-actions">
+        <button class="btn-needle magnetic" id="btn-enter-sound" data-cursor="DROP NEEDLE">
+          <span class="btn-pulse"></span>
+          <span>Enter With Sound</span>
+        </button>
+        <button class="btn-ghost-enter magnetic" id="btn-enter-mute" data-cursor="ENTER">
+          Enter Muted
+        </button>
+      </div>
+      <div class="preloader-progress">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Navigation -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-mark magnetic" data-cursor="HOME">
+      <span class="brand-vinyl-mini" id="header-vinyl-dot"></span>
+      <span class="brand-text">JAVIN TRIVEDI</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#press-epk" class="nav-link magnetic" data-cursor="IMPACT">Impact &amp; EPK</a>
+      <a href="#discography" class="nav-link magnetic" data-cursor="TRACKS">Discography</a>
+      <a href="#live-stage" class="nav-link magnetic" data-cursor="LIVE">Live Stage</a>
+      <a href="#studio-lab" class="nav-link magnetic" data-cursor="PLAY">Sonic Lab</a>
+      <a href="#connect" class="nav-link magnetic" data-cursor="BOOK">Bookings</a>
+    </nav>
+
+    <div class="header-controls">
+      <button
+        class="audio-toggle magnetic"
+        id="global-audio-toggle"
+        aria-pressed="false"
+        data-cursor="SOUND"
+        title="Toggle Interactive Studio Audio"
+      >
+        <span class="eq-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="audio-toggle-text" id="audio-toggle-text">SOUND OFF</span>
+      </button>
+      <a
+        href="https://open.spotify.com/artist/6GZJd9Dm4In7Mu2jdHdqby"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-spotify-pill magnetic"
+        data-cursor="SPOTIFY"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+        </svg>
+        <span>Spotify</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Smooth Scroll Content -->
+  <main id="smooth-wrapper">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow reveal-hero">
+            <span class="status-dot"></span>
+            <span class="mono-tag">AGE 22 · SINGER-SONGWRITER · INDEPENDENT INDIAN ARTIST</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-wrap"><span class="line-inner">Honest Hindi</span></span>
+            <span class="line-wrap"><span class="line-inner">storytelling, <em>self-made</em></span></span>
+            <span class="line-wrap"><span class="line-inner">from scratch.</span></span>
+          </h1>
+
+          <p class="hero-desc reveal-hero">
+            I’m <strong>Javin Trivedi</strong> (<code>@javintrivedi</code>) — an independent
+            Indian singer-songwriter, composer, and producer. Five months in, with two releases
+            (<em>Hosh</em> &amp; <em>Ghadi</em>), <strong>2,000+ listeners</strong>, live sets
+            across <strong>Chennai &amp; Jaipur</strong>, and <em>Gunehgaar</em> locked next.
+          </p>
+
+          <div class="hero-cta-row reveal-hero">
+            <button class="btn-primary magnetic" id="hero-play-gunehgaar" data-cursor="LISTEN TEASER">
+              <span class="play-triangle-dark">▶</span>
+              <span>Hear Unreleased “Gunehgaar” Snippet</span>
+            </button>
+            <a href="#press-epk" class="btn-secondary magnetic" data-cursor="PRESS EPK">
+              <span>Artist Story &amp; Impact</span>
+              <span class="arrow-icon">↓</span>
+            </a>
+          </div>
+
+          <div class="hero-telemetry reveal-hero">
+            <div class="telemetry-item">
+              <span class="telemetry-label">ACTIVE AUDIO</span>
+              <span class="telemetry-value" id="hud-preset">HOSH · ORIGINAL MASTER (2:46)</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">TRACTION (5 MONTHS)</span>
+              <span class="telemetry-value">2,000+ LISTENERS · 2 TRACKS</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">SONIC STATE</span>
+              <span class="telemetry-value" id="hud-audio-state">STANDBY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Reactive Vinyl & Audio Halo Stage -->
+        <div class="hero-stage" id="hero-stage">
+          <canvas id="hero-halo-canvas" width="560" height="560" aria-hidden="true"></canvas>
+
+          <div class="vinyl-turntable magnetic" id="hero-vinyl" data-cursor="SCRATCH / SPIN">
+            <div class="vinyl-platter">
+              <div class="vinyl-disc" id="hero-vinyl-disc">
+                <div class="vinyl-specular"></div>
+                <div class="vinyl-grooves-ring"></div>
+                <div class="vinyl-center-label">
+                  <span class="vinyl-cat">JT-001</span>
+                  <strong id="vinyl-center-title">HOSH</strong>
+                  <span class="vinyl-rpm">33⅓ RPM</span>
+                </div>
+              </div>
+            </div>
+            <div class="tonearm" id="hero-tonearm">
+              <div class="tonearm-pivot"></div>
+              <div class="tonearm-rod"></div>
+              <div class="tonearm-head"></div>
+            </div>
+          </div>
+
+          <div class="floating-chord-chip chip-1" data-chord="Am">Am</div>
+          <div class="floating-chord-chip chip-2" data-chord="G">G</div>
+          <div class="floating-chord-chip chip-3" data-chord="F">F</div>
+          <div class="floating-chord-chip chip-4" data-chord="G">G</div>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span class="mono-tag">SCROLL TO SCRUB THE TAPE</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VELOCITY MARQUEE ==================== -->
+    <section class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track-1">
+        <span>2,000+ STREAMING LISTENERS IN 5 MONTHS</span>
+        <span class="sep">✦</span>
+        <span>LIVE IN CHENNAI &amp; JAIPUR</span>
+        <span class="sep">✦</span>
+        <span>HOSH · GHADI · GUNEHGAAR (COMING SOON)</span>
+        <span class="sep">✦</span>
+        <span>100% INDEPENDENT · @JAVINTRIVEDI</span>
+        <span class="sep">✦</span>
+        <span>2,000+ STREAMING LISTENERS IN 5 MONTHS</span>
+        <span class="sep">✦</span>
+        <span>LIVE IN CHENNAI &amp; JAIPUR</span>
+        <span class="sep">✦</span>
+        <span>HOSH · GHADI · GUNEHGAAR (COMING SOON)</span>
+        <span class="sep">✦</span>
+      </div>
+    </section>
+
+    <!-- ==================== IMPACT, STORY & EPK SECTION ==================== -->
+    <section class="press-epk section-pad" id="press-epk">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <span class="mono-tag">01 / IMPACT · STORY · ELECTRONIC PRESS KIT</span>
+            <h2 class="section-title">Five months.<br /><em>Independent to the core.</em></h2>
+          </div>
+          <div class="epk-actions">
+            <button class="btn-link-outline magnetic" id="copy-press-bio" data-cursor="COPY BIO">
+              Copy Official Press Bio
+            </button>
+            <button class="btn-link-outline magnetic" id="print-epk-btn" data-cursor="PRINT EPK">
+              Save / Print EPK PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Verified Milestones Strip -->
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span class="metric-num">22</span>
+            <span class="mono-tag">AGE · INDEPENDENT ARTIST</span>
+            <p>Writing, composing, and experimenting with self-production in Hindi.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-num">5 MOS</span>
+            <span class="mono-tag">CREATIVE JOURNEY</span>
+            <p>From personal notebook outlet to nationwide digital streaming &amp; live stages.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-num">2,000+</span>
+            <span class="mono-tag">LISTENERS REACHED</span>
+            <p>Organic audience built across just 2 debut independent singles.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-num">02 CITIES</span>
+            <span class="mono-tag">CHENNAI · JAIPUR</span>
+            <p>Performed live across multiple venues and auditoriums in both cities.</p>
+          </article>
+        </div>
+
+        <!-- Artist Story & Mission (User's Exact Words) -->
+        <div class="story-panel">
+          <div class="story-quote-col">
+            <span class="mono-tag">ARTIST STATEMENT · JAVIN TRIVEDI</span>
+            <p class="manifesto-statement" id="manifesto-text">
+              I started writing music as a way to express emotions and experiences that I couldn't
+              always put into ordinary words. What began as a personal creative outlet gradually
+              became a journey of songwriting, composition and independent music production.
+            </p>
+          </div>
+          <div class="story-detail-col">
+            <p>
+              As an independent Indian singer-songwriter, I write, compose and experiment with
+              producing my own music, primarily in Hindi. My sound draws from honest storytelling,
+              acoustic influences and contemporary melodies, with an emphasis on lyrics that people
+              can emotionally connect with.
+            </p>
+            <p>
+              My mission is to build an independent music career, create music that resonates beyond
+              geographical boundaries, and reach a national audience without losing the honesty and
+              individuality that define my work.
+            </p>
+            <div class="story-tags">
+              <span class="pulse-tag">100% Independent IP</span>
+              <span class="pulse-tag">Hindi Acoustic-Indie</span>
+              <span class="pulse-tag">@javintrivedi Everywhere</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DISCOGRAPHY VAULT ==================== -->
+    <section class="discography section-pad" id="discography">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <span class="mono-tag">02 / DISCOGRAPHY VAULT</span>
+            <h2 class="section-title">Two chapters out.<br /><em>Gunehgaar next.</em></h2>
+          </div>
+          <p class="section-aside">
+            Listen directly to the full original recordings of <em>Hosh</em> and <em>Ghadi</em>,
+            watch the official music video, or preview the 24-second studio snippet of <em>Gunehgaar</em>.
+          </p>
+        </div>
+
+        <div class="releases-stack" id="releases-stack">
+          <!-- TRACK 1: HOSH -->
+          <article class="release-card theme-hosh" data-track="hosh">
+            <div class="release-visual">
+              <div class="sleeve-art sleeve-hosh sleeve-has-cover">
+                <img
+                  class="sleeve-cover-img"
+                  src="assets/covers/hosh-cover.jpg"
+                  alt="Hosh single cover art by Javin Trivedi"
+                  loading="lazy"
+                />
+                <div class="sleeve-sheen" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="release-body">
+              <div class="release-meta-row">
+                <span class="badge-live">OUT NOW</span>
+                <span class="mono-tag">ACOUSTIC INDIE-POP · Am · 92 BPM</span>
+              </div>
+              <h3 class="release-title">Hosh</h3>
+              <p class="release-quote">“Ab main hosh main nahi, Tu mera hosh hai!”</p>
+              <p class="release-story">
+                An intimate, acoustic-led confession about losing your composure and finding your
+                center in someone else. Written, composed, and produced independently by Javin Trivedi.
+              </p>
+
+              <div class="chord-strip">
+                <span class="mono-tag">PROGRESSION:</span>
+                <button class="chord-pill magnetic" data-strum="Am" data-cursor="STRUM Am">Am</button>
+                <button class="chord-pill magnetic" data-strum="G" data-cursor="STRUM G">G</button>
+                <button class="chord-pill magnetic" data-strum="F" data-cursor="STRUM F">F</button>
+                <button class="chord-pill magnetic" data-strum="G" data-cursor="STRUM G">G</button>
+              </div>
+
+              <!-- Real Hosh Track Progress / Seek Bar -->
+              <div class="snippet-player-box">
+                <div class="vault-progress-labels">
+                  <span class="mono-tag" id="status-hosh">ORIGINAL MASTER AUDIO</span>
+                  <span class="mono-tag" id="time-hosh">0:00 / 2:46</span>
+                </div>
+                <div class="vault-progress-track seekable-track" data-seek-track="hosh" title="Click to seek">
+                  <div class="vault-progress-fill fill-amber" id="progress-hosh" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="release-actions">
+                <button class="btn-audition magnetic" data-track-play="hosh" data-cursor="PLAY HOSH">
+                  <span class="audition-icon">▶</span>
+                  <span class="audition-label">Play “Hosh” (2:46)</span>
+                </button>
+                <a
+                  href="#hosh-video"
+                  class="btn-link-outline magnetic"
+                  data-cursor="WATCH MV"
+                >
+                  Watch Music Video ↓
+                </a>
+                <a
+                  href="https://open.spotify.com/artist/6GZJd9Dm4In7Mu2jdHdqby"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-link-outline magnetic"
+                  data-cursor="SPOTIFY"
+                >
+                  Spotify ↗
+                </a>
+                <a
+                  href="https://music.apple.com/in/artist/javin-trivedi/6786873968"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-link-outline magnetic"
+                  data-cursor="APPLE MUSIC"
+                >
+                  Apple Music ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 2: GHADI -->
+          <article class="release-card theme-ghadi" data-track="ghadi">
+            <div class="release-visual">
+              <div class="sleeve-art sleeve-ghadi sleeve-has-cover">
+                <img
+                  class="sleeve-cover-img"
+                  src="assets/covers/ghadi-cover.jpg"
+                  alt="Ghadi single cover art by Javin Trivedi"
+                  loading="lazy"
+                />
+                <div class="clock-badge" id="ghadi-clock-viz" aria-hidden="true">
+                  <div class="clock-ticks"></div>
+                  <div class="clock-hand" id="ghadi-clock-hand"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="release-body">
+              <div class="release-meta-row">
+                <span class="badge-live badge-mint">OUT NOW</span>
+                <span class="mono-tag">ALTERNATIVE / INDIE · Dm · 104 BPM</span>
+              </div>
+              <h3 class="release-title">Ghadi</h3>
+              <p class="release-quote">“Time keeps ticking, even when memories refuse to move.”</p>
+              <p class="release-story">
+                Driven by a hypnotic, clockwork pulse and atmospheric indie guitars, <em>Ghadi</em>
+                explores waiting, passing hours, and the quiet weight of time slipping past.
+              </p>
+
+              <div class="chord-strip">
+                <span class="mono-tag">SONIC TEXTURE:</span>
+                <span class="pulse-tag">Original Master FLAC/AAC</span>
+                <span class="pulse-tag">Alternative Indie</span>
+                <span class="pulse-tag">Dm9 Voicing</span>
+              </div>
+
+              <!-- Real Ghadi Track Progress / Seek Bar -->
+              <div class="snippet-player-box">
+                <div class="vault-progress-labels">
+                  <span class="mono-tag" id="status-ghadi">ORIGINAL MASTER AUDIO</span>
+                  <span class="mono-tag" id="time-ghadi">0:00 / 4:18</span>
+                </div>
+                <div class="vault-progress-track seekable-track" data-seek-track="ghadi" title="Click to seek">
+                  <div class="vault-progress-fill fill-mint" id="progress-ghadi" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="release-actions">
+                <button class="btn-audition btn-mint magnetic" data-track-play="ghadi" data-cursor="PLAY GHADI">
+                  <span class="audition-icon">▶</span>
+                  <span class="audition-label">Play “Ghadi” (4:18)</span>
+                </button>
+                <a
+                  href="https://open.spotify.com/artist/6GZJd9Dm4In7Mu2jdHdqby"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-link-outline magnetic"
+                  data-cursor="SPOTIFY"
+                >
+                  Spotify ↗
+                </a>
+                <a
+                  href="https://music.apple.com/in/artist/javin-trivedi/6786873968"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-link-outline magnetic"
+                  data-cursor="APPLE MUSIC"
+                >
+                  Apple Music ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 3: GUNEHGAAR (REAL AUDIO SNIPPET) -->
+          <article class="release-card theme-gunehgaar" data-track="gunehgaar">
+            <div class="release-visual">
+              <div class="sleeve-art sleeve-gunehgaar">
+                <canvas id="gunehgaar-glitch-canvas" width="360" height="360" aria-hidden="true"></canvas>
+                <div class="vault-seal">
+                  <span class="seal-lock">UNRELEASED · 0:24 PREVIEW</span>
+                </div>
+                <div class="sleeve-typography">
+                  <span class="mono-tag">UPCOMING · 03</span>
+                  <h3 class="glitch-text" data-text="GUNEHGAAR">GUNEHGAAR</h3>
+                  <span class="sleeve-date">EXCLUSIVE STUDIO SNIPPET</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="release-body">
+              <div class="release-meta-row">
+                <span class="badge-upcoming">COMING SOON · EXCLUSIVE SNIPPET</span>
+                <span class="mono-tag">ORIGINAL MASTER PREVIEW · 0:24</span>
+              </div>
+              <h3 class="release-title">Gunehgaar</h3>
+              <p class="release-quote">“Some guilt isn’t spoken — it’s sung under the breath.”</p>
+              <p class="release-story">
+                My darkest, heaviest independent chapter yet. Press play below to hear a real
+                24-second studio snippet straight from the unreleased master — synced live to the
+                frequency visualizers across this site.
+              </p>
+
+              <!-- Real Audio Snippet Progress Bar -->
+              <div class="snippet-player-box">
+                <div class="vault-progress-labels">
+                  <span class="mono-tag" id="status-gunehgaar">UNRELEASED MASTER SNIPPET</span>
+                  <span class="mono-tag" id="time-gunehgaar">0:00 / 0:24</span>
+                </div>
+                <div class="vault-progress-track seekable-track" data-seek-track="gunehgaar" title="Click to seek">
+                  <div class="vault-progress-fill" id="progress-gunehgaar" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="release-actions">
+                <button class="btn-audition btn-crimson magnetic" data-track-play="gunehgaar" data-cursor="PLAY SNIPPET">
+                  <span class="audition-icon">▶</span>
+                  <span class="audition-label">Play Real Snippet (0:24)</span>
+                </button>
+                <a href="#connect" class="btn-link-outline magnetic" data-cursor="NOTIFY ME">
+                  Pre-Save / Press Access ↓
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Official Video & Spotify Streaming Consoles -->
+        <div class="media-consoles-grid">
+          <div class="video-console" id="hosh-video">
+            <div class="console-header">
+              <div>
+                <span class="mono-tag">OFFICIAL MUSIC VIDEO</span>
+                <h3>“Hosh” — Full Visual</h3>
+              </div>
+              <a
+                href="https://youtu.be/te_eLkxhci0?si=UAF4FCAfe5HB_nGJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-link-outline magnetic"
+                data-cursor="YOUTUBE"
+              >
+                Open on YouTube ↗
+              </a>
+            </div>
+            <div class="youtube-embed-frame">
+              <iframe
+                src="https://www.youtube.com/embed/te_eLkxhci0?rel=0"
+                title="Javin Trivedi — Hosh (Official Music Video)"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="spotify-console" id="spotify-console">
+            <div class="console-header">
+              <div>
+                <span class="mono-tag">OFFICIAL STREAMING CONSOLE</span>
+                <h3>Listen directly on Spotify</h3>
+              </div>
+              <a
+                href="https://open.spotify.com/artist/6GZJd9Dm4In7Mu2jdHdqby"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-spotify-pill magnetic"
+                data-cursor="OPEN APP"
+              >
+                Open Artist Profile ↗
+              </a>
+            </div>
+            <div class="spotify-embed-frame">
+              <iframe
+                style="border-radius: 14px"
+                src="https://open.spotify.com/embed/artist/6GZJd9Dm4In7Mu2jdHdqby?utm_source=generator&theme=0"
+                width="100%"
+                height="352"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Javin Trivedi on Spotify"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVE STAGE GALLERY (CHENNAI & JAIPUR) ==================== -->
+    <section class="live-stage section-pad" id="live-stage">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <span class="mono-tag">03 / LIVE PERFORMANCE ARCHIVE</span>
+            <h2 class="section-title">On stage in<br /><em>Chennai &amp; Jaipur.</em></h2>
+          </div>
+          <p class="section-aside">
+            Acoustic sets in packed rooms and auditoriums — turning quiet two-AM lyrics into
+            shared flashlight choruses. Click any photograph to inspect full screen.
+          </p>
+        </div>
+
+        <div class="live-gallery-grid">
+          <figure class="live-photo-card photo-wide magnetic" data-lightbox="assets/photos/live-stage-amber.jpg" data-caption="LIVE STAGE · WARM AMBER AUDITORIUM FLASHLIGHT CHORUS" data-cursor="EXPAND">
+            <img src="assets/photos/live-stage-amber.jpg" alt="Javin Trivedi on stage in warm amber light facing an auditorium of glowing flashlights" loading="lazy" />
+            <figcaption class="photo-caption">
+              <span class="mono-tag">FEATURED STAGE · CHENNAI / JAIPUR RUN</span>
+              <strong>Golden hour acoustic chorus in a full hall</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="live-photo-card photo-tall magnetic" data-lightbox="assets/photos/stage-projection.jpg" data-caption="JAVIN TRIVEDI · AUDITORIUM STAGE PROJECTION" data-cursor="EXPAND">
+            <img src="assets/photos/stage-projection.jpg" alt="Javin projected across an auditorium stage screen behind podium microphone" loading="lazy" />
+            <figcaption class="photo-caption">
+              <span class="mono-tag">STAGE BACKDROP · HEADLINE SET</span>
+            </figcaption>
+          </figure>
+
+          <figure class="live-photo-card photo-tall magnetic" data-lightbox="assets/photos/live-stage-2.jpg" data-caption="WALKING OUT WITH ACOUSTIC GUITAR · LIVE SHOW" data-cursor="EXPAND">
+            <img src="assets/photos/live-stage-2.jpg" alt="Javin Trivedi with acoustic guitar facing illuminated audience" loading="lazy" />
+            <figcaption class="photo-caption">
+              <span class="mono-tag">SOLO ACOUSTIC SET</span>
+            </figcaption>
+          </figure>
+
+          <figure class="live-photo-card photo-wide magnetic" data-lightbox="assets/photos/live-stage-3.jpg" data-caption="LIVE AUDITORIUM SET · ACOUSTIC ORIGINALS &amp; FLASHLIGHT CHORUS" data-cursor="EXPAND">
+            <img src="assets/photos/live-stage-3.jpg" alt="Javin Trivedi performing on stage facing an auditorium filled with crowd phone flashlights" loading="lazy" />
+            <figcaption class="photo-caption">
+              <span class="mono-tag">ACOUSTIC ORIGINALS · FULL ROOM</span>
+            </figcaption>
+          </figure>
+
+          <figure class="live-photo-card photo-wide magnetic" data-lightbox="assets/photos/live-stage-1.jpg" data-caption="PERFORMING LIVE UNDER STAGE LIGHTS" data-cursor="EXPAND">
+            <img src="assets/photos/live-stage-1.jpg" alt="Javin Trivedi performing live on stage with crowd flashlights glowing" loading="lazy" />
+            <figcaption class="photo-caption">
+              <span class="mono-tag">MULTI-VENUE LIVE SETS · CHENNAI &amp; JAIPUR</span>
+            </figcaption>
+          </figure>
+
+          <figure class="live-photo-card photo-tall magnetic" data-lightbox="assets/photos/live-stage-4.jpg" data-caption="SILHOUETTE ON STAGE FACING THE CROWD" data-cursor="EXPAND">
+            <img src="assets/photos/live-stage-4.jpg" alt="Silhouette of Javin Trivedi holding guitar before an audience holding lights" loading="lazy" />
+            <figcaption class="photo-caption">
+              <span class="mono-tag">ENCORE MOMENT</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE SONIC LAB ==================== -->
+    <section class="studio-lab section-pad" id="studio-lab">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <span class="mono-tag">04 / INTERACTIVE SONIC LAB</span>
+            <h2 class="section-title">Strum the strings.<br /><em>Remix the room.</em></h2>
+          </div>
+          <p class="section-aside">
+            Move your cursor across the six acoustic strings or switch the song mood to physically
+            play chords from my discography via Web Audio synthesis.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Interactive Guitar String Board -->
+          <div class="lab-panel string-board-panel">
+            <div class="panel-top">
+              <div>
+                <span class="mono-tag">INTERACTIVE GUITAR ENGINE</span>
+                <h3 id="active-chord-heading">Chord: Am (Hosh Voicing)</h3>
+              </div>
+              <div class="chord-selector" role="group" aria-label="Select chord voicing">
+                <button class="voicing-btn is-active magnetic" data-voicing="Am" data-cursor="Am">Am</button>
+                <button class="voicing-btn magnetic" data-voicing="G" data-cursor="G">G</button>
+                <button class="voicing-btn magnetic" data-voicing="F" data-cursor="F">F</button>
+                <button class="voicing-btn magnetic" data-voicing="Dm9" data-cursor="Dm9">Dm9 (Ghadi)</button>
+                <button class="voicing-btn magnetic" data-voicing="F#m" data-cursor="F#m">F#m (Gunehgaar)</button>
+              </div>
+            </div>
+
+            <div class="guitar-neck" id="guitar-neck">
+              <canvas id="strings-canvas" width="760" height="300"></canvas>
+              <div class="neck-hint">
+                <span class="mono-tag">SWIPE ACROSS STRINGS OR CLICK “STRUM ALL”</span>
+                <button class="btn-strum-all magnetic" id="btn-strum-all" data-cursor="STRUM">
+                  Strum Full Chord
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Master FX & Track Console -->
+          <div class="lab-panel mixer-panel">
+            <div class="panel-top">
+              <div>
+                <span class="mono-tag">LIVE MASTER FX CONSOLE</span>
+                <h3>Sculpt the Real Audio</h3>
+              </div>
+              <span class="bpm-readout" id="mixer-bpm">92 BPM</span>
+            </div>
+
+            <div class="preset-switcher">
+              <button class="preset-chip is-active magnetic" data-track-select="hosh" data-cursor="HOSH">Hosh (2:46)</button>
+              <button class="preset-chip magnetic" data-track-select="ghadi" data-cursor="GHADI">Ghadi (4:18)</button>
+              <button class="preset-chip magnetic" data-track-select="gunehgaar" data-cursor="GUNEHGAAR">Gunehgaar (0:24)</button>
+            </div>
+
+            <div class="faders-grid">
+              <div class="fader-col">
+                <label for="fx-volume" class="mono-tag">VOL</label>
+                <input type="range" id="fx-volume" min="0" max="100" value="92" class="studio-slider" />
+                <span class="fader-val" id="val-volume">92%</span>
+              </div>
+              <div class="fader-col">
+                <label for="fx-warmth" class="mono-tag">WARMTH</label>
+                <input type="range" id="fx-warmth" min="0" max="100" value="90" class="studio-slider" />
+                <span class="fader-val" id="val-warmth">90%</span>
+              </div>
+              <div class="fader-col">
+                <label for="fx-bass" class="mono-tag">BASS</label>
+                <input type="range" id="fx-bass" min="0" max="100" value="50" class="studio-slider" />
+                <span class="fader-val" id="val-bass">50%</span>
+              </div>
+              <div class="fader-col">
+                <label for="fx-vinyl" class="mono-tag">TAPE</label>
+                <input type="range" id="fx-vinyl" min="0" max="100" value="15" class="studio-slider" />
+                <span class="fader-val" id="val-vinyl">15%</span>
+              </div>
+            </div>
+
+            <div class="live-spectrum-box">
+              <canvas id="lab-spectrum-canvas" width="420" height="100" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SONGWRITER'S NOTEBOOK ==================== -->
+    <section class="notebook section-pad" id="notebook">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-tag">05 / SONGWRITER’S NOTEBOOK</span>
+          <h2 class="section-title">Fragments from the <em>lyric journal.</em></h2>
+        </div>
+
+        <div class="notebook-grid">
+          <article class="note-card" data-speed="0.95">
+            <div class="note-top">
+              <span class="mono-tag">ENTRY #01 · HOSH</span>
+              <span class="mono-tag">JAN 2026</span>
+            </div>
+            <blockquote>
+              “Ab main hosh main nahi,<br />Tu mera hosh hai!”
+            </blockquote>
+            <p>
+              Written around four deceptively simple open chords (Am, G, F, G) so the vocal could
+              carry every tremor unfiltered.
+            </p>
+          </article>
+
+          <article class="note-card" data-speed="1.05">
+            <div class="note-top">
+              <span class="mono-tag">ENTRY #02 · GHADI</span>
+              <span class="mono-tag">SEP 2026</span>
+            </div>
+            <blockquote>
+              “Wait long enough in silence,<br />and even a clock starts sounding like a heartbeat.”
+            </blockquote>
+            <p>
+              Built to mirror the restless cadence of midnight hours — alternative indie warmth
+              layered over steady rhythmic percussion.
+            </p>
+          </article>
+
+          <article class="note-card note-card-redacted" data-speed="0.9">
+            <div class="note-top">
+              <span class="mono-tag">ENTRY #03 · GUNEHGAAR</span>
+              <span class="mono-tag">COMING SOON</span>
+            </div>
+            <blockquote>
+              “Before pointing fingers at the night,<br />ask the mirror who lit the match.”
+            </blockquote>
+            <p>
+              Hear the 24-second studio snippet in the Discography Vault above, or request press/early
+              access below.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOKINGS, PRESS & CONNECT ==================== -->
+    <section class="connect section-pad" id="connect">
+      <div class="container">
+        <div class="connect-box">
+          <div class="connect-left">
+            <span class="mono-tag">06 / BOOKINGS · PRESS · FORBES 30U30 &amp; COLLABS</span>
+            <h2 class="section-title">Book a live set or<br />unlock <em>Gunehgaar.</em></h2>
+            <p>
+              Available for college festivals, curated acoustic rooms, indie showcases, sync
+              licensing, and press features across India. Find me everywhere as
+              <strong>@javintrivedi</strong>.
+            </p>
+
+            <div class="social-pills">
+              <a
+                href="https://instagram.com/javintrivedi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill magnetic"
+                data-cursor="INSTAGRAM"
+              >
+                Instagram @javintrivedi ↗
+              </a>
+              <a
+                href="https://youtube.com/@javintrivedi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill magnetic"
+                data-cursor="YOUTUBE"
+              >
+                YouTube @javintrivedi ↗
+              </a>
+              <a
+                href="https://open.spotify.com/artist/6GZJd9Dm4In7Mu2jdHdqby"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill magnetic"
+                data-cursor="SPOTIFY"
+              >
+                Spotify Artist ↗
+              </a>
+              <a
+                href="https://music.apple.com/in/artist/javin-trivedi/6786873968"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill magnetic"
+                data-cursor="APPLE MUSIC"
+              >
+                Apple Music ↗
+              </a>
+              <button class="social-pill magnetic" id="copy-artist-link" data-cursor="COPY URL">
+                Copy Spotify Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Note: Add your Formspree URL to data-endpoint="" when ready for direct email delivery -->
+          <form class="presave-form" id="presave-form" data-endpoint="">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="fan-name" class="mono-tag">YOUR NAME / ORG</label>
+                <input type="text" id="fan-name" name="name" placeholder="e.g. Riya · Fest / Venue" required />
+              </div>
+              <div class="form-group">
+                <label for="fan-email" class="mono-tag">EMAIL ADDRESS</label>
+                <input type="email" id="fan-email" name="email" placeholder="you@domain.com" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="fan-intent" class="mono-tag">INQUIRY TYPE</label>
+                <select id="fan-intent" name="intent">
+                  <option value="live">Live Gig / College Fest Booking</option>
+                  <option value="press">Press / Editorial / Forbes Feature</option>
+                  <option value="gunehgaar">Early Access: “Gunehgaar”</option>
+                  <option value="collab">Songwriting / Production Collab</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fan-city" class="mono-tag">CITY / EVENT DATE</label>
+                <input type="text" id="fan-city" name="city" placeholder="e.g. Mumbai · Feb 2027" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fan-notes" class="mono-tag">SET FORMAT / MESSAGE</label>
+              <textarea
+                id="fan-notes"
+                name="notes"
+                rows="3"
+                placeholder="Solo acoustic set (45–60 min originals), venue capacity, or press details..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary full-width magnetic" data-cursor="SEND">
+              <span>Send Booking / Press Brief</span>
+              <span>→</span>
+            </button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Persistent Mini Audio Dock & Footer -->
+  <footer class="site-footer">
+    <canvas id="footer-wave-canvas" width="1200" height="80" aria-hidden="true"></canvas>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>JAVIN TRIVEDI · @javintrivedi</strong>
+        <span class="mono-tag">INDEPENDENT INDIAN SINGER-SONGWRITER · CHENNAI · JAIPUR · HOSH · GHADI · GUNEHGAAR</span>
+      </div>
+      <div class="footer-right">
+        <a href="#hero" class="mono-tag magnetic" data-cursor="TOP">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script src="js/audio-engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
